@@ -1,0 +1,373 @@
+[gd_scene format=3 uid="uid://6nwa5gqrqxkc"]
+
+[ext_resource type="Script" uid="uid://cf5w4qer7rbnc" path="res://Scripts/customer.gd" id="1_7c3kf"]
+[ext_resource type="Texture2D" uid="uid://do642xvtkorn4" path="res://Art/2D/Item/shake.png" id="1_fp685"]
+[ext_resource type="Texture2D" uid="uid://c2pjdgbvf6s4g" path="res://Art/UI/DialogExt2.png" id="3_0v30w"]
+[ext_resource type="Shader" uid="uid://ce31ltghm56o1" path="res://GodotUtils/Shaders/WibbleWobble/wobble_text.gdshader" id="3_qf3me"]
+[ext_resource type="Theme" uid="uid://bhxghyfof82dd" path="res://Resources/atlantica_ui_theme.tres" id="4_vkxjs"]
+
+[sub_resource type="Animation" id="Animation_7c3kf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.111053, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_qf3me"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.012684, 2),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector3(0, 1.111053, 0), Vector3(0, 1.1302, 0), Vector3(0, 1.111053, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.012684, 2),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1, 1.0145, 1), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vkxjs"]
+resource_name = "talk"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(0.8355, 1.1485, 1), Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.111053, 0), Vector3(0, 1.2610738, 0), Vector3(0, 1.111053, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0v30w"]
+resource_name = "walk"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(-2, -2, 1),
+"update": 0,
+"values": [Vector3(0, 1.111053, 0), Vector3(0, 1.1939, 0), Vector3(0, 1.111053, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qf3me"]
+_data = {
+&"RESET": SubResource("Animation_7c3kf"),
+&"idle": SubResource("Animation_qf3me"),
+&"talk": SubResource("Animation_vkxjs"),
+&"walk": SubResource("Animation_0v30w")
+}
+
+[sub_resource type="Animation" id="Animation_2o0mk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogBubble/Sprite3D:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(350, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DialogBubble/Sprite3D/SubViewport/Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DialogBubble/Sprite3D/SubViewport/Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2/Control/MarginContainer2/DialogBox:visible_ratio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_fhub2"]
+resource_name = "Appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogBubble/Sprite3D:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.4, 0.8666667),
+"transitions": PackedFloat32Array(-2, -2, 0.55478483, 0.45062515, 1),
+"update": 0,
+"values": [Vector2(100, -200), Vector2(300, -100), Vector2(350, 0), Vector2(350, 20), Vector2(350, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DialogBubble/Sprite3D/SubViewport/Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.40833333, 0.8666667),
+"transitions": PackedFloat32Array(0.73204297, 0.55478483, 0.45062515, 1),
+"update": 0,
+"values": [0.34033920413889424, 0.0, -0.05235987755982989, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DialogBubble/Sprite3D/SubViewport/Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2/Control/MarginContainer2/DialogBox:visible_ratio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.16666667, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2o0mk"]
+_data = {
+&"RESET": SubResource("Animation_2o0mk"),
+&"appear": SubResource("Animation_fhub2")
+}
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_f1ltx"]
+viewport_path = NodePath("DialogBubble/Sprite3D/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_56lin"]
+shader = ExtResource("3_qf3me")
+shader_parameter/time_factor = 4.0
+shader_parameter/amplitude = Vector2(3, 3)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_56lin"]
+viewport_path = NodePath("DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7c3kf"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.04494638, 0.03326669, 0.054063573, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_detail = 2
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[node name="Customer" type="Node3D" unique_id=98386563]
+script = ExtResource("1_7c3kf")
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=1493015505]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.111053, 0)
+pixel_size = 0.0015
+billboard = 2
+alpha_antialiasing_mode = 1
+texture = ExtResource("1_fp685")
+
+[node name="Animations" type="AnimationPlayer" parent="." unique_id=646821541]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_qf3me")
+autoplay = &"RESET"
+
+[node name="DialogBubble" type="Node3D" parent="." unique_id=1479611800]
+
+[node name="TextAnimations" type="AnimationPlayer" parent="DialogBubble" unique_id=542964088]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_2o0mk")
+
+[node name="Sprite3D" type="Sprite3D" parent="DialogBubble" unique_id=1536943050]
+transform = Transform3D(0.2769363, 0, 0, 0, 0.2769363, 0, 0, 0, 0.2769363, 0, 2.2971742, 0)
+offset = Vector2(350, 0)
+billboard = 2
+alpha_cut = 1
+alpha_scissor_threshold = 0.567
+alpha_antialiasing_mode = 1
+render_priority = 1
+texture = SubResource("ViewportTexture_f1ltx")
+
+[node name="SubViewport" type="SubViewport" parent="DialogBubble/Sprite3D" unique_id=2812753]
+disable_3d = true
+transparent_bg = true
+
+[node name="Sprite2D" type="Sprite2D" parent="DialogBubble/Sprite3D/SubViewport" unique_id=1681478060]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_56lin")
+position = Vector2(256, 256)
+texture = SubResource("ViewportTexture_56lin")
+
+[node name="SubViewport2" type="SubViewport" parent="DialogBubble/Sprite3D/SubViewport/Sprite2D" unique_id=1488831167]
+disable_3d = true
+transparent_bg = true
+
+[node name="Control" type="Control" parent="DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2" unique_id=970813048]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2/Control" unique_id=1674273551]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 230.0
+offset_right = 492.0
+offset_bottom = 432.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="DialogBox" type="RichTextLabel" parent="DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2/Control/MarginContainer2" unique_id=468784670]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_vkxjs")
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = "I would like uhhhh... [color=orange]Shake[/color] and an [color=orange]energy drink[/color]
+"
+fit_content = true
+horizontal_alignment = 1
+visible_characters_behavior = 1
+
+[node name="Panel" type="Panel" parent="DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2/Control/MarginContainer2" unique_id=1791414066]
+z_index = -1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+theme_override_styles/panel = SubResource("StyleBoxFlat_7c3kf")
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2/Control" unique_id=405580889]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 80
+
+[node name="BottomLeft" type="Control" parent="DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2/Control/MarginContainer" unique_id=742947099]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="TextureRect" type="TextureRect" parent="DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2/Control/MarginContainer/BottomLeft" unique_id=568075894]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -90.0
+offset_right = 89.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = ExtResource("3_0v30w")
+expand_mode = 2

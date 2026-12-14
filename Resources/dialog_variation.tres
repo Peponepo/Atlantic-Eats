@@ -1,0 +1,7 @@
+[gd_resource type="FontVariation" format=3 uid="uid://b5bequkh3vust"]
+
+[ext_resource type="FontFile" uid="uid://cd6hxy8iymmue" path="res://Art/Fonts/DarumadropOne-Regular.ttf" id="1_ydlob"]
+
+[resource]
+base_font = ExtResource("1_ydlob")
+baseline_offset = -0.09

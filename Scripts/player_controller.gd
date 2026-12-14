@@ -1,4 +1,6 @@
 extends Node3D
+class_name Player
+
 @export var turn_speed: float = 10.0
 
 @export_category("Camera Lean")
@@ -15,7 +17,7 @@ extends Node3D
 
 var target_lean := Vector2.ZERO
 
-@onready var cursor: Node2D = %CursorHolder
+var cursor: Node2D
 @onready var camera: Camera3D = %Camera
 @onready var cursor_raycast: RayCast3D = %CursorRaycast
 
@@ -52,15 +54,24 @@ func _input(event):
 	elif event.is_action_pressed("turn_left"):
 		rotate_to(90)
 	
-	elif event.is_action_pressed("pick_up") and hovered_item and not held_item:
+	elif event.is_action_pressed("pick_up"):
+		if hovered_item and not held_item:
+			held_item = hovered_item.item
+			print("held ", hovered_item.item.display_name)
 		
-		held_item = hovered_item.item
-		print("held ", hovered_item.item.display_name)
+		elif held_item:
+			held_item = null
+			print("unheld")
 	
-	elif event.is_action_released("pick_up"):
-		held_item = null
-		print("unheld")
+	#elif event.is_action_released("pick_up"):
+		#held_item = null
+		#print("unheld")
 
+
+func _ready() -> void:
+	UI.set_player(self)
+	Global.player = self
+	cursor = UI.cursor_holder
 
 func _process(delta):
 	# calc camera lean
@@ -97,6 +108,9 @@ func _process(delta):
 		var area : Area3D = cursor_raycast.get_collider()
 		if area is GrabbableItem:
 			hovered_item = area
+		
+		elif held_item and area.is_in_group("delivery") and (Input.is_action_just_released("pick_up") or Input.is_action_just_pressed("pick_up")):
+			Global.customer_manager.submit_item(held_item)
 	
 	var cursor_img : TextureRect = cursor.cursor_img
 	if held_item:

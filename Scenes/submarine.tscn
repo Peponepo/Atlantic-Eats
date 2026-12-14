@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://buxfr82qgu0s6" path="res://Art/3D/Submarine.glb" id="1_hyx2r"]
 [ext_resource type="PackedScene" uid="uid://bc63753wvisrt" path="res://Scenes/grabbable_item.tscn" id="2_74qfh"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_f1ltx"]
+size = Vector3(2.0478516, 2.0200195, 0.19824219)
+
 [node name="Submarine" type="Node3D" unique_id=1464695237]
 transform = Transform3D(-2.066378, 0, -1.8064851e-07, 0, 2.066378, 0, 1.8064851e-07, 0, -2.066378, 0, 0, 0)
 
@@ -31,3 +34,10 @@ size = 0.105
 transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, -0.35560757, 0.13620712, 0.7491275)
 item_id = "energy"
 size = 0.105
+
+[node name="DeliveryArea" type="Area3D" parent="." unique_id=1917582811 groups=["delivery"]]
+transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, -1.2685457e-07, 0, 1.4510472)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeliveryArea" unique_id=447510686]
+transform = Transform3D(1, 2.7120274e-08, 4.312973e-09, -2.712026e-08, 0.9506649, 0.3102198, 4.313094e-09, -0.3102198, 0.9506649, -1.2255654e-08, 0.49824208, -0.26069045)
+shape = SubResource("BoxShape3D_f1ltx")

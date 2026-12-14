@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://xba66qh3i7lm"]
+
+[ext_resource type="Script" uid="uid://d01a4w1gvg07g" path="res://Scripts/ui.gd" id="1_dewlx"]
+[ext_resource type="Script" uid="uid://dgcf70ag7gdiu" path="res://Scripts/cursor.gd" id="1_nxvpl"]
+[ext_resource type="Texture2D" uid="uid://8dacil83l2te" path="res://Art/2D/Placeholder/Hand.png" id="2_dewlx"]
+
+[node name="UI" type="Control" unique_id=278019877]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dewlx")
+
+[node name="CursorHolder" type="Node2D" parent="." unique_id=1429963796 node_paths=PackedStringArray("player")]
+unique_name_in_owner = true
+script = ExtResource("1_nxvpl")
+smoothness = 10.0
+player = NodePath("")
+
+[node name="Cursor" type="TextureRect" parent="CursorHolder" unique_id=162492371]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_dewlx")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true

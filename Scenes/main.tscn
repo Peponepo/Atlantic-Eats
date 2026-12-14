@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://tettfd0lgrqg" path="res://Scenes/player.tscn" id="1_jjgbg"]
 [ext_resource type="Texture2D" uid="uid://8dacil83l2te" path="res://Art/2D/Placeholder/Hand.png" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://b7jtu2hwioe2s" path="res://Scenes/submarine.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://b245c4tn4lb56" path="res://Scenes/customer_manager.tscn" id="5_kry3j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjgbg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -45,7 +46,26 @@ surface_material_override/0 = SubResource("StandardMaterial3D_vgqql")
 
 [node name="Player" parent="." unique_id=1561232060 instance=ExtResource("1_jjgbg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026848793, 1.559407, 0.13910866)
+turn_speed = 10.0
+max_lean = Vector2(4, 4)
+snap_cursor = 5.0
 cursor_default_tex = ExtResource("2_8gbba")
+cursor_default_scale = 1.0
+cursor_turn_dist = 100.0
 
 [node name="Submarine" parent="." unique_id=1464695237 instance=ExtResource("2_bo1nx")]
 transform = Transform3D(-2.066378, 0, -3.1201444e-07, 0, 2.066378, 0, 3.1201444e-07, 0, -2.066378, 0.022969663, 1.5553766, 0.05600512)
+
+[node name="CustomerManager" parent="." unique_id=1503896582 node_paths=PackedStringArray("min_spawn", "front") instance=ExtResource("5_kry3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.4249096)
+min_spawn = NodePath("SpawnPos3")
+front = NodePath("Front3")
+
+[node name="SpawnPos2" type="Marker3D" parent="CustomerManager" unique_id=448026714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.3396845)
+
+[node name="SpawnPos3" type="Marker3D" parent="CustomerManager" unique_id=558257749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0801032, 0, -10.3396845)
+
+[node name="Front3" type="Marker3D" parent="CustomerManager" unique_id=1255554111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.7576628)

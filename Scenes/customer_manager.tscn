@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b245c4tn4lb56"]
+
+[ext_resource type="Script" uid="uid://dq61q8s5bxdkf" path="res://Scripts/customer_manager.gd" id="1_gba6u"]
+
+[node name="CustomerManager" type="Node3D" unique_id=1503896582]
+script = ExtResource("1_gba6u")
