@@ -6,13 +6,8 @@
 
 [node name="Player" type="Node3D" unique_id=877315769]
 script = ExtResource("1_vgqql")
-turn_speed = null
-max_lean = null
 lean_deadzone = Vector2(2, 3)
 lean_speed = Vector2(0.01, 0.02)
-snap_cursor = null
-cursor_default_scale = null
-cursor_turn_dist = null
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=431085661]
 visible = false

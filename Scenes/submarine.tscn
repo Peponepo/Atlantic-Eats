@@ -6,6 +6,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_f1ltx"]
 size = Vector3(2.0478516, 2.0200195, 0.19824219)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_74qfh"]
+size = Vector3(0.49621582, 0.07409668, 0.6069336)
+
 [node name="Submarine" type="Node3D" unique_id=1464695237]
 transform = Transform3D(-2.066378, 0, -1.8064851e-07, 0, 2.066378, 0, 1.8064851e-07, 0, -2.066378, 0, 0, 0)
 
@@ -35,9 +38,18 @@ transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, -0.355
 item_id = "energy"
 size = 0.105
 
-[node name="DeliveryArea" type="Area3D" parent="." unique_id=1917582811 groups=["delivery"]]
-transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, -1.2685457e-07, 0, 1.4510472)
+[node name="ItemProcessing" type="Node3D" parent="." unique_id=982000703]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DeliveryArea" unique_id=447510686]
+[node name="DeliveryArea" type="Area3D" parent="ItemProcessing" unique_id=1917582811 groups=["delivery"]]
+transform = Transform3D(1, 0, -1.4210855e-14, 0, 1, 0, 1.4210855e-14, 0, 1, -1.2685457e-07, 0, 1.4510472)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemProcessing/DeliveryArea" unique_id=447510686]
 transform = Transform3D(1, 2.7120274e-08, 4.312973e-09, -2.712026e-08, 0.9506649, 0.3102198, 4.313094e-09, -0.3102198, 0.9506649, -1.2255654e-08, 0.49824208, -0.26069045)
 shape = SubResource("BoxShape3D_f1ltx")
+
+[node name="CookArea" type="Area3D" parent="ItemProcessing" unique_id=449187746 groups=["cook", "process"]]
+transform = Transform3D(1, 0, -3.5527137e-14, 0, 1, 0, 3.5527137e-14, 0, 1, 1.553423e-08, 0, -0.17769088)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemProcessing/CookArea" unique_id=695186981]
+transform = Transform3D(1, 0, -1.4210855e-14, 0, 1, 0, 1.4210855e-14, 0, 1, 0.005798298, 0.030651724, -0.4650362)
+shape = SubResource("BoxShape3D_74qfh")

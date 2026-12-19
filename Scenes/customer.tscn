@@ -165,6 +165,30 @@ tracks/3/keys = {
 "update": 0,
 "values": [1.0]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DialogBubble/Sprite3D:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.2769363, 0.2769363, 0.2769363)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DialogBubble/Sprite3D:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 2.2971742, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_fhub2"]
 resource_name = "Appear"
@@ -217,10 +241,68 @@ tracks/3/keys = {
 "values": [0.0, 1.0]
 }
 
+[sub_resource type="Animation" id="Animation_q72uo"]
+resource_name = "hideL"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogBubble/Sprite3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.2769363, 0.2769363, 0.2769363), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DialogBubble/Sprite3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 2.2971742, 0), Vector3(-1.5162, 0.7799, 0.1311)]
+}
+
+[sub_resource type="Animation" id="Animation_olakf"]
+resource_name = "hideR"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogBubble/Sprite3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.2769363, 0.2769363, 0.2769363), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DialogBubble/Sprite3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 2.2971742, 0), Vector3(2.9117, 0.7799, 0.1311)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2o0mk"]
 _data = {
 &"RESET": SubResource("Animation_2o0mk"),
-&"appear": SubResource("Animation_fhub2")
+&"appear": SubResource("Animation_fhub2"),
+&"hideL": SubResource("Animation_q72uo"),
+&"hideR": SubResource("Animation_olakf")
 }
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_f1ltx"]
@@ -305,18 +387,19 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MarginContainer2" type="MarginContainer" parent="DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2/Control" unique_id=1674273551]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 230.0
-offset_right = 492.0
-offset_bottom = 432.0
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -90.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_vertical = 8
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 100
 
 [node name="DialogBox" type="RichTextLabel" parent="DialogBubble/Sprite3D/SubViewport/Sprite2D/SubViewport2/Control/MarginContainer2" unique_id=468784670]
 unique_name_in_owner = true
@@ -324,8 +407,7 @@ layout_mode = 2
 theme = ExtResource("4_vkxjs")
 theme_override_font_sizes/normal_font_size = 34
 bbcode_enabled = true
-text = "I would like uhhhh... [color=orange]Shake[/color] and an [color=orange]energy drink[/color]
-"
+text = "asdfasdfasdfasdfasdf asdf asdf asdf asdf asdf asdf"
 fit_content = true
 horizontal_alignment = 1
 visible_characters_behavior = 1
@@ -371,3 +453,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 texture = ExtResource("3_0v30w")
 expand_mode = 2
+
+[node name="SlurpPos" type="Marker3D" parent="." unique_id=426090651]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0462666, 1.8041785, 0)

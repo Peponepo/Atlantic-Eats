@@ -10,6 +10,8 @@ var world_scale : float = 1.0
 var cursor_texture : Texture2D = Texture2D.new()
 var cursor_scale : float = 1.0
 
+var modifier_exclude : Array
+
 enum ItemModifiers {
 	COOKED
 }
@@ -63,11 +65,12 @@ func _init(_item_id : String, _modifiers : Dictionary = {}) -> void:
 	
 
 ## check if this item object and another item object are essentially the same item
-func equals(other_item : Item) -> bool:
+func equals(other_item : Item, check_mods : bool = true) -> bool:
 	if other_item.item_id != item_id: return false
-	for mod : ItemModifiers in ItemModifiers.keys():
-		if modifiers[mod] != other_item.modifiers[mod]:
-			return false
+	if check_mods:
+		for mod : ItemModifiers in ItemModifiers.values():
+			if modifiers[mod] != other_item.modifiers[mod]:
+				return false
 	
 	return true
 

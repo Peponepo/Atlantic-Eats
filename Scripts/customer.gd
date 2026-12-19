@@ -50,10 +50,11 @@ const CUSTOMER_POOL : Dictionary = {
 			"closer_good" : {
 				"thanks" : "Thanks!",
 				"hungry" : "Ugh that looks so good",
-				"whatever" : "Whatever."
+				"whatever" : "thank u or whatever."
 			}, 
 			"closer_okay" : {
 				"guess" : "okay i guess...",
+				"ordered" : "not really what I ordered :P"
 			}, 
 			"closer_bad" : {
 				"thanks" : "What the fweek?!",
@@ -78,6 +79,7 @@ const DIST_MAX : float = 0.05
 @onready var animations: AnimationPlayer = %Animations
 @onready var text_animations: AnimationPlayer = %TextAnimations
 @onready var dialog_box: RichTextLabel = %DialogBox
+@onready var slurp_pos: Marker3D = %SlurpPos
 
 var movement_target : Vector3 = Vector3.ZERO
 var walk_speed : float = DEFAULT_WALK_SPEED
@@ -100,18 +102,19 @@ var moving : bool:
 	get():
 		return position.distance_to(movement_target) > DIST_MAX
 
-signal patience_out(customer : Customer)
+var leaving : bool = false
 
 func _ready() -> void:
 	if customer_pool == "" : return
 	generate_customer(customer_pool, customer_exclude)
+	UI.dialog_bubble_shown.connect(_on_dialog_bubble_shown)
 
 func _process(delta: float) -> void:
-	if talking: 
-		patience -= delta
-		if patience <= 0:
-			patience_out.emit(self)
-			leave()
+	if talking:
+		if Global.customer_manager.front_customer == self: 
+			patience -= delta
+			if patience <= 0:
+				Global.customer_manager.complete_customer("time")
 	
 	elif moving:
 		speed = lerpf(speed, walk_speed, delta * ACCEL)
@@ -119,20 +122,33 @@ func _process(delta: float) -> void:
 		position += speed * position.direction_to(movement_target) * delta
 	
 	else: 
+		if leaving: queue_free()
 		if not animations.current_animation == "idle": animations.play("idle", 0.25)
 		speed = 0.0
 
 func talk(dialog_catagory : String):
 	talking = true
 	animations.play("talk")
-	dialog_box.text = get(dialog_catagory)
-	text_animations.play("appear")
+	if get(dialog_catagory): 
+		dialog_box.text = get(dialog_catagory)
+		text_animations.play("appear")
+		if dialog_catagory == "request" : UI.set_dialog(request, global_position + Vector3.UP)
+	
 	await Util.animation_finished(animations)
-	if animations.current_animation != "walk": animations.play("idle", 0.25)
+	match(dialog_catagory):
+		"closer_good", "closer_okay", "closer_bad", "closer_time": 
+			UI.set_dialog(get(dialog_catagory), global_position + Vector3.UP)
+			leave()
+		
+		_: if animations.current_animation != "walk": animations.play("idle", 0.25)
 
 func leave():
 	talking = false
 	animations.play("walk", 0.5)
+	await Util.sleep(3.0)
+	leaving = true
+	
+	
 
 ## used to create the data for a new customer, the [param pool] is the first key in CUSTOMER_POOL, 
 ## based on which level we are currently in, and [param exclude] is an array of item ids to ignore when selecting items
@@ -151,6 +167,7 @@ func generate_customer(pool : String, exclude : Array[String]) -> void:
 	var new_closer_okay : String = pick_random_dialog(pool, "closer_okay", limits)
 	var new_closer_bad : String = pick_random_dialog(pool, "closer_bad", limits)
 	var new_closer_time : String = pick_random_dialog(pool, "closer_time", limits)
+	
 	
 	new_opener = new_opener.replace("[request]", new_request)
 	var splits : PackedStringArray = new_opener.split("[item]")
@@ -204,3 +221,8 @@ func pick_random_dialog(pool : String, section : String, limits : Array) -> Stri
 		assert(available_selections.size() != 0, "could not make dialog selection")
 	
 	return CUSTOMER_POOL[pool]["dialog"][section][out]
+
+func _on_dialog_bubble_shown(shown : bool, left : bool):
+	if Global.customer_manager.front_customer == self and not text_animations.is_playing():
+		if shown: text_animations.play("hideL" if left else "hideR")
+		else: text_animations.play_backwards("hideR" if left else "hideL")

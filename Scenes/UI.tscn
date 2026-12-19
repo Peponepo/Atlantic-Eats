@@ -3,6 +3,200 @@
 [ext_resource type="Script" uid="uid://d01a4w1gvg07g" path="res://Scripts/ui.gd" id="1_dewlx"]
 [ext_resource type="Script" uid="uid://dgcf70ag7gdiu" path="res://Scripts/cursor.gd" id="1_nxvpl"]
 [ext_resource type="Texture2D" uid="uid://8dacil83l2te" path="res://Art/2D/Placeholder/Hand.png" id="2_dewlx"]
+[ext_resource type="Theme" uid="uid://bhxghyfof82dd" path="res://Resources/atlantica_ui_theme.tres" id="4_qwshj"]
+[ext_resource type="Texture2D" uid="uid://c2pjdgbvf6s4g" path="res://Art/UI/DialogExt2.png" id="5_48q88"]
+[ext_resource type="Shader" uid="uid://ce31ltghm56o1" path="res://GodotUtils/Shaders/WibbleWobble/wobble_text.gdshader" id="5_xjg7p"]
+
+[sub_resource type="Animation" id="Animation_xjg7p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dialog/Control:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dialog/Control:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Dialog/Control:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_mg6lk"]
+resource_name = "appearL"
+length = 0.1334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dialog/Control:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(0.6830201, 1),
+"update": 0,
+"values": [Vector2(200, -750), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dialog/Control:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(0.6830201, 1),
+"update": 0,
+"values": [Vector2(0.2185, 2.0505), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Dialog/Control:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(0.6830201, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_48q88"]
+resource_name = "appearR"
+length = 0.1334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dialog/Control:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(0.6830201, 1),
+"update": 0,
+"values": [Vector2(200, -750), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dialog/Control:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(0.6830201, 1),
+"update": 0,
+"values": [Vector2(0.2185, 2.0505), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Dialog/Control:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(0.6830201, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_wunin"]
+resource_name = "new"
+length = 0.1334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dialog/Control:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(0.6830201, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Dialog/Control:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Dialog/Control:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(0.6830201, 1),
+"update": 0,
+"values": [0.05759586531581307, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wunin"]
+_data = {
+&"RESET": SubResource("Animation_xjg7p"),
+&"appearL": SubResource("Animation_mg6lk"),
+&"appearR": SubResource("Animation_48q88"),
+&"new": SubResource("Animation_wunin")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_56lin"]
+shader = ExtResource("5_xjg7p")
+shader_parameter/time_factor = 4.0
+shader_parameter/amplitude = Vector2(3, 3)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_f1ltx"]
+viewport_path = NodePath("Dialog/DialogViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xjg7p"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.04494638, 0.03326669, 0.054063573, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 2
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
 
 [node name="UI" type="Control" unique_id=278019877]
 layout_mode = 3
@@ -12,6 +206,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dewlx")
+ext_start = null
+ext_end = 1740.0
 
 [node name="CursorHolder" type="Node2D" parent="." unique_id=1429963796 node_paths=PackedStringArray("player")]
 unique_name_in_owner = true
@@ -31,3 +227,128 @@ texture = ExtResource("2_dewlx")
 expand_mode = 1
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
+
+[node name="ToolTip" type="RichTextLabel" parent="CursorHolder" unique_id=1156878998]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -181.0
+offset_top = 11.0
+offset_right = 181.0
+offset_bottom = 57.0
+grow_horizontal = 2
+theme = ExtResource("4_qwshj")
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 23
+bbcode_enabled = true
+text = "[color=orange]Marlinboros"
+horizontal_alignment = 1
+
+[node name="DialogAnimations" type="AnimationPlayer" parent="." unique_id=22530367]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_wunin")
+
+[node name="DialogHideMarker" type="Marker2D" parent="." unique_id=1813936628]
+unique_name_in_owner = true
+position = Vector2(0, 871)
+
+[node name="Dialog" type="TextureRect" parent="." unique_id=2026765565]
+unique_name_in_owner = true
+z_index = -1
+material = SubResource("ShaderMaterial_56lin")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_f1ltx")
+
+[node name="Control" type="Control" parent="Dialog" unique_id=1142487331]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -0.0021972656
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="MarginContainer2" type="MarginContainer" parent="Dialog/Control" unique_id=1206719004]
+custom_minimum_size = Vector2(512, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -183.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 100
+
+[node name="DialogBox" type="RichTextLabel" parent="Dialog/Control/MarginContainer2" unique_id=615097092]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_qwshj")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "asdfasdfasdfasdfasdf asdf asdf asdf asdf asdf asdf"
+fit_content = true
+horizontal_alignment = 1
+visible_characters_behavior = 1
+
+[node name="Panel" type="Panel" parent="Dialog/Control/MarginContainer2" unique_id=1807176713]
+z_index = -1
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+theme_override_styles/panel = SubResource("StyleBoxFlat_xjg7p")
+
+[node name="MarginContainer" type="MarginContainer" parent="Dialog/Control" unique_id=1559441741]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 80
+
+[node name="BottomLeft" type="Control" parent="Dialog/Control/MarginContainer" unique_id=215075607]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="DialogExtention" type="TextureRect" parent="Dialog/Control/MarginContainer/BottomLeft" unique_id=636589259]
+unique_name_in_owner = true
+z_index = -1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1740.0
+offset_top = -87.0
+offset_right = 1877.0001
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = ExtResource("5_48q88")
+expand_mode = 2
+flip_h = true
+
+[node name="DialogViewport" type="SubViewport" parent="Dialog" unique_id=1318379868]
+transparent_bg = true
+size = Vector2i(1920, 1080)

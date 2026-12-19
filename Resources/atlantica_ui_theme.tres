@@ -1133,7 +1133,7 @@ variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
 base_font = SubResource("FontFile_jd6vw")
 variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
 
-[sub_resource type="Image" id="Image_isbul"]
+[sub_resource type="Image" id="Image_5u8ow"]
 data = {
 "data": PackedByteArray("/////////////////////w=="),
 "format": "RGBA8",
@@ -1143,7 +1143,7 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_xtpo2"]
-image = SubResource("Image_isbul")
+image = SubResource("Image_5u8ow")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjljc"]
 content_margin_left = 4.0

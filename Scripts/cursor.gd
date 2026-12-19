@@ -1,11 +1,14 @@
 extends Node2D
 
+const TOOLTIP_OFFSET : float = -20.0
+
 #@export var cursor_distance: float = 100.0
 @export var cursor_sensitivity: float = 0.5
 @export var smoothness: float = 8.0
-@export var player: Node3D
+@export var player: Player
 
 @onready var cursor_img: TextureRect = %Cursor
+@onready var tooltip: RichTextLabel = %ToolTip
 
 var target_offset := Vector2.ZERO
 
@@ -17,9 +20,6 @@ func _input(event):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			target_offset += event.relative * cursor_sensitivity
 			target_offset = target_offset.clamp(-Util.window_center, Util.window_center)
-			
-			
-
 
 func _process(delta):
 	var target_position = Util.window_center + target_offset
@@ -30,6 +30,15 @@ func _process(delta):
 		
 	else:
 		position = target_position
+	
+	tooltip.position.y = cursor_img.size.y / 2.0 + TOOLTIP_OFFSET
+	await RenderingServer.frame_post_draw
+	tooltip.text = ""
+	#if player.cursor_raycast.is_colliding():
+		#var area : Area3D = player.cursor_raycast.get_collider()
+			#
+		#if area.is_in_group("delivery") and Global.customer_manager.front_customer != null and player.held_item != null:
+			#tooltip.text = "Give [color=" + Global.COLORS["item"].to_html(false) + "]" + player.held_item.display_name
 	
 	#var current_position = position + size / 2
 	

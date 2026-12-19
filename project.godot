@@ -23,6 +23,7 @@ InputHelper="*uid://c7mc0ph6ulpgr"
 Debug="*uid://bfxluiesgnvul"
 Global="*uid://cyxic4k1bsi5k"
 UI="*uid://xba66qh3i7lm"
+Settings="*uid://xys45f8awusd"
 
 [display]
 
@@ -34,6 +35,8 @@ window/stretch/aspect="expand"
 [global_group]
 
 delivery=""
+cook=""
+process=""
 
 [input]
 

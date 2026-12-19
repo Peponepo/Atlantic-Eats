@@ -1,6 +1,13 @@
 extends Node3D
 class_name Player
 
+enum Facing {
+	FRONT,
+	LEFT,
+	RIGHT,
+	BEHIND
+}
+
 @export var turn_speed: float = 10.0
 
 @export_category("Camera Lean")
@@ -28,11 +35,22 @@ var hovered_item : GrabbableItem
 var held_item : Item
 var view_animating : bool = false
 var tween : Tween
+var can_cook :bool = false
+
+var rotation_direction : Facing = Facing.FRONT
 
 func rotate_to(angle : float):
 	angle = deg_to_rad(angle)
 	target_rotation += angle
 	angle = target_rotation
+	var rotation_int : int = roundi(wrapf(target_rotation, -PI, PI) / (PI / 4.0)) 
+	match rotation_int:
+		0: rotation_direction = Facing.FRONT
+		1, 2: rotation_direction = Facing.LEFT
+		-1, -2: rotation_direction = Facing.RIGHT
+		_: rotation_direction = Facing.BEHIND
+	
+	
 	view_animating = true
 	if tween : tween.stop()
 	tween = create_tween()
@@ -54,14 +72,25 @@ func _input(event):
 	elif event.is_action_pressed("turn_left"):
 		rotate_to(90)
 	
+	if (event.is_action_pressed("pick_up")) and held_item and cursor_raycast.is_colliding():
+		if can_cook:
+			held_item.modifiers[Item.ItemModifiers.COOKED] = true
+			held_item.display_name = "Cooked " + held_item.display_name
+		
+		elif cursor_raycast.get_collider().is_in_group("delivery"):
+			Global.customer_manager.submit_item(held_item)
+			held_item = null
+	
 	elif event.is_action_pressed("pick_up"):
 		if hovered_item and not held_item:
-			held_item = hovered_item.item
+			held_item = Item.new(hovered_item.item.item_id)
 			print("held ", hovered_item.item.display_name)
 		
 		elif held_item:
 			held_item = null
 			print("unheld")
+	
+	
 	
 	#elif event.is_action_released("pick_up"):
 		#held_item = null
@@ -76,7 +105,7 @@ func _ready() -> void:
 func _process(delta):
 	# calc camera lean
 	var lean_dir : Vector2 = (-cursor.target_offset) * lean_speed
-	target_lean.x = clamp(lean_dir.x - sign(lean_dir.x) * lean_deadzone.x, -max_lean.x, max_lean.x) if abs(lean_dir.x) > lean_deadzone.x else 0.0
+	if not Settings.get_setting("motion_sickness"): target_lean.x = clamp(lean_dir.x - sign(lean_dir.x) * lean_deadzone.x, -max_lean.x, max_lean.x) if abs(lean_dir.x) > lean_deadzone.x else 0.0
 	target_lean.y = clamp(lean_dir.y - sign(lean_dir.y) * lean_deadzone.y, -max_lean.y, max_lean.y) if abs(lean_dir.y) > lean_deadzone.y else 0.0
 	
 	camera.rotation.x = lerp_angle(
@@ -104,18 +133,32 @@ func _process(delta):
 	cursor_raycast.target_position = cursor_normal * MAX_GRAB_DIST
 	cursor_raycast.force_raycast_update()
 	hovered_item = null
+	can_cook = false
 	if cursor_raycast.is_colliding():
 		var area : Area3D = cursor_raycast.get_collider()
 		if area is GrabbableItem:
 			hovered_item = area
+			UI.set_tooltip("[color=" + Global.COLORS["item"].to_html(false) + "]" + area.item.display_name)
 		
-		elif held_item and area.is_in_group("delivery") and (Input.is_action_just_released("pick_up") or Input.is_action_just_pressed("pick_up")):
-			Global.customer_manager.submit_item(held_item)
+		prints(can_cook)
+			
+		if area.is_in_group("cook") and held_item:
+			if not Item.ItemModifiers.COOKED in held_item.modifier_exclude and not held_item.modifiers[Item.ItemModifiers.COOKED]:
+				UI.set_tooltip("Cook [color=" + Global.COLORS["item"].to_html(false) + "]" + held_item.display_name)
+				can_cook = true
+			else:
+				UI.set_tooltip("Can't cook [color=" + Global.COLORS["item"].to_html(false) + "]" + held_item.display_name)
+				
 	
 	var cursor_img : TextureRect = cursor.cursor_img
 	if held_item:
+		
+		cursor_img.modulate = Color.WHITE
 		cursor_img.texture = held_item.cursor_texture
 		cursor_img.scale = Vector2.ONE * held_item.cursor_scale
+		if held_item.modifiers[Item.ItemModifiers.COOKED]: 
+			cursor_img.modulate = Color(0.626, 0.626, 0.626, 1.0)
+		
 	
 	else: 
 		cursor_img.texture = cursor_default_tex

@@ -46,18 +46,14 @@ surface_material_override/0 = SubResource("StandardMaterial3D_vgqql")
 
 [node name="Player" parent="." unique_id=1561232060 instance=ExtResource("1_jjgbg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026848793, 1.559407, 0.13910866)
-turn_speed = 10.0
-max_lean = Vector2(4, 4)
-snap_cursor = 5.0
 cursor_default_tex = ExtResource("2_8gbba")
-cursor_default_scale = 1.0
-cursor_turn_dist = 100.0
 
 [node name="Submarine" parent="." unique_id=1464695237 instance=ExtResource("2_bo1nx")]
 transform = Transform3D(-2.066378, 0, -3.1201444e-07, 0, 2.066378, 0, 3.1201444e-07, 0, -2.066378, 0.022969663, 1.5553766, 0.05600512)
 
 [node name="CustomerManager" parent="." unique_id=1503896582 node_paths=PackedStringArray("min_spawn", "front") instance=ExtResource("5_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.4249096)
+rest_offset = Vector3(1.8, 0, 0.3)
 min_spawn = NodePath("SpawnPos3")
 front = NodePath("Front3")
 
