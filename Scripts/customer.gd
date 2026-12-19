@@ -5,19 +5,37 @@ class_name Customer
 const CUSTOMER_POOL : Dictionary = {
 	"level1" : { # the name of the level internally, never shown to the player - could just be incramental (e.g. level1, level2, etc...)
 		# the chance of each item to be picked - so with {"cigs" : 2.0, "energy" : 1.0, "shake" : 1.0}, cigs will appear as a request about twice as often as energy drinks or shakes 
-		"item_weights" : {"cigs" : 2.0, "energy" : 1.0, "shake" : 1.0}, 
+		"item_weights" : {
+			"cigs" : 2.0, 
+			"bull_energy" : 1.0, 
+			"lev_energy" : 1.0,
+			"chips_blue" : 0.333,
+			"chips_purple" : 0.333,
+			"chips_red" : 0.333,
+			"tacs" : 1.0,
+			"gummies" : 1.0,
+			"sour_gummies" : 1.0,
+			"feshener_sandalwood" : 0.333,
+			"feshener_beach_breeze" : 0.333,
+			"freshener_sundrunk" : 0.333,
+			"soda" : 1.0,
+			"shake" : 1.0,
+			"coffee" : 1.0,
+			"fish_fillet" : 1.0,
+			"hotdog" : 1.0
+		}, 
 		
 		# the minimum and maximum amount of time in seconds the customer will wait, will be randomized
 		"patience" : [30.0, 45.0], 
 		
 		# the percentage chance an item has to gain the quality, ommited values are given a 0% chance, so with {Item.ItemModifiers.COOKED : 30}, theres a 30% that *if an item can be cooked* it will be
-		"chances" : {Item.ItemModifiers.COOKED : 80}, 
+		#"chances" : {Item.ItemModifiers.COOKED : 80}, 
 		
 		# the game will pick a random customer from this pool to spawn in whenever a customer is made
 		"customers" : { 
 			"test_customer1" : { # the customers name internally
 				# texture of the customer, can be set by dragging the desired image from the left while holding ctrl into here
-				"texture" : preload("uid://do642xvtkorn4"), 
+				"texture" : preload("uid://dap7hgcmqye6r"), 
 				
 				# how fast the customer moves, would recomend to multiply the default walk speed
 				"walk_speed" : DEFAULT_WALK_SPEED * 0.6,
@@ -26,12 +44,12 @@ const CUSTOMER_POOL : Dictionary = {
 				"limits" : ["request:demanding", "closer_good:suck", "item:cigs", "request:crazy"]
 			},
 			"test_customer2" : {
-				"texture" : preload("uid://nb4u6yoat2wl"),
+				"texture" : preload("uid://bl5phxfqmpm8q"),
 				"walk_speed" : DEFAULT_WALK_SPEED,
 				"limits" : ["request:polite", "closer_good:hungry", "request:crazy"]
 			},
 			"test_customer3" : {
-				"texture" : preload("uid://d2ccfq8nl8amf"),
+				"texture" : preload("uid://e0feyrbmfrri"),
 				"walk_speed" : DEFAULT_WALK_SPEED,
 				"limits" : ["closer_good:whatever", "request:crazy"]
 			}
@@ -71,7 +89,7 @@ const CUSTOMER_POOL : Dictionary = {
 }
 
 ### CUSTOMER LOGIC
-const DEFAULT_WALK_SPEED : float = 2.0
+const DEFAULT_WALK_SPEED : float = 2.0 * 10.0
 const ACCEL : float = 1.0
 const DIST_MAX : float = 0.05
 
@@ -147,8 +165,9 @@ func leave():
 	animations.play("walk", 0.5)
 	await Util.sleep(3.0)
 	leaving = true
-	
-	
+
+
+
 
 ## used to create the data for a new customer, the [param pool] is the first key in CUSTOMER_POOL, 
 ## based on which level we are currently in, and [param exclude] is an array of item ids to ignore when selecting items
@@ -168,7 +187,6 @@ func generate_customer(pool : String, exclude : Array[String]) -> void:
 	var new_closer_bad : String = pick_random_dialog(pool, "closer_bad", limits)
 	var new_closer_time : String = pick_random_dialog(pool, "closer_time", limits)
 	
-	
 	new_opener = new_opener.replace("[request]", new_request)
 	var splits : PackedStringArray = new_opener.split("[item]")
 	var full_request : String = ""
@@ -183,15 +201,15 @@ func generate_customer(pool : String, exclude : Array[String]) -> void:
 		full_request += splits[split_index]
 		if splits.size() == split_index + 1: break
 		
-		var pick : Item = Item.pick_random_item(CUSTOMER_POOL[pool]["chances"], picks, CUSTOMER_POOL[pool]["item_weights"])
+		var pick : Item = Item.pick_random_item(picks, CUSTOMER_POOL[pool]["item_weights"])
 		picks.append(pick.item_id)
 		new_items.append(pick)
 		
-		for mod : Item.ItemModifiers in Item.ItemModifiers.values():
-			if pick.modifiers[mod]:
-				full_request +=  "[color=" + Global.COLORS["interesting"].to_html(false)  + "]" + Item.ITEM_MODIFIER_LABELS[mod] + "[/color] "
+		#for mod : Item.ItemModifiers in Item.ItemModifiers.values():
+			#if pick.modifiers[mod]:
+				#full_request +=  "[color=" + Global.COLORS["interesting"].to_html(false)  + "]" + Item.ITEM_MODIFIER_LABELS[mod] + "[/color] "
 		
-		full_request += "[color=" + Global.COLORS["item"].to_html(false)  + "]" + pick.display_name + "[/color]"
+		full_request += "[color=" + pick.color.to_html(false)  + "]" + pick.display_name + "[/color]"
 		if full_request.find("[a]") != -1:
 			# replace any occurences of the [a] flag in the dialog with "a" or "an" depending on if the following word starts with a vowel
 			

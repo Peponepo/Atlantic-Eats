@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do642xvtkorn4"
-path.s3tc="res://.godot/imported/shake.png-e3926691c47db73d46bb897a78c12901.s3tc.ctex"
+uid="uid://cy8u7o3ovxg78"
+path.s3tc="res://.godot/imported/Submarine2_ShipAlt.png-116ec6bd4fbe54ba7c008a5ee4d07fe2.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "6b7e880b89231ab4816461ce3478d595"
+}
 
 [deps]
 
-source_file="res://Art/2D/Item/shake.png"
-dest_files=["res://.godot/imported/shake.png-e3926691c47db73d46bb897a78c12901.s3tc.ctex"]
+source_file="res://Art/3D/Submarine2_ShipAlt.png"
+dest_files=["res://.godot/imported/Submarine2_ShipAlt.png-116ec6bd4fbe54ba7c008a5ee4d07fe2.s3tc.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2ccfq8nl8amf"
-path="res://.godot/imported/energy.png-d5bc44b62df3d932a989f6c6cce3929b.ctex"
+uid="uid://e0feyrbmfrri"
+path="res://.godot/imported/JellyfishBites.png-46ca4615d3aeedf3a4d22d43c84561f6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/2D/Item/energy.png"
-dest_files=["res://.godot/imported/energy.png-d5bc44b62df3d932a989f6c6cce3929b.ctex"]
+source_file="res://Art/2D/Item/JellyfishBites.png"
+dest_files=["res://.godot/imported/JellyfishBites.png-46ca4615d3aeedf3a4d22d43c84561f6.ctex"]
 
 [params]
 

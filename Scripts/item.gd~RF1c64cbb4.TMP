@@ -1,0 +1,274 @@
+class_name Item
+
+var item_id : String = ""
+var display_name : String = ""
+var modifiers : Dictionary = {}
+
+var world_texture : Texture2D = Texture2D.new()
+var world_scale : float = 1.0
+
+var cursor_texture : Texture2D = Texture2D.new()
+var cursor_scale : float = 1.0
+
+var modifier_exclude : Array
+
+enum ItemModifiers {
+	COOKED,
+	FILLED,
+
+}
+
+const ITEM_MODIFIER_LABELS : Dictionary[ItemModifiers, Array] = {
+	ItemModifiers.COOKED : ["-Frozen", "Cooked"],
+	ItemModifiers.FILLED : ["-Empty"],
+}
+
+## All the items in the game and the data associated with them
+const ITEMS : Dictionary[String, Dictionary] = {
+	"cigs" : {
+		"display_name" : "Marlinboro",
+
+		"world_texture" : preload("res://Art/2D/Item/Coral_Cigarettes.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/Coral_Cigarettes.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+
+	"bull_energy" : {
+		"display_name" : "Bullshark",
+
+		"world_texture" : preload("res://Art/2D/Item/BullShark.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/BullShark.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+	"lev_energy" : {
+		"display_name" : "Leviathan Energy",
+
+		"world_texture" : preload("res://Art/2D/Item/LeviathanEnergy.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/LeviathanEnergy.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+	"chips_blue" : {
+		"display_name" : "Blue Clam Chips",
+
+		"world_texture" : preload("res://Art/2D/Item/ClamChips_Blue.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/ClamChips_Blue.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+	"chips_purple" : {
+		"display_name" : "Purple Clam Chips",
+
+		"world_texture" : preload("res://Art/2D/Item/ClamChips_Purple.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/ClamChips_Purple.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+	"chips_red" : {
+		"display_name" : "Red Clam Chips",
+
+		"world_texture" : preload("res://Art/2D/Item/ClamChips_Red.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/ClamChips_Red.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+	"tacs" : {
+		"display_name" : "Nemo Chews",
+
+		"world_texture" : preload("res://Art/2D/Item/NemoChews.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/NemoChews.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+	"gummies" : {
+		"display_name" : "Jellyfish Bites",
+
+		"world_texture" : preload("res://Art/2D/Item/JellyfishBites.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/JellyfishBites.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+	"sour_gummies" : {
+		"display_name" : "Seahorse Spawn",
+
+		"world_texture" : preload("res://Art/2D/Item/SeahorseSpawn.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/SeahorseSpawn.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+	"feshener_sandalwood" : {
+		"display_name" : "Sandalwood Sea Freshner",
+
+		"world_texture" : preload("res://Art/2D/Item/SeaFreshener_Sandalwood.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/SeaFreshener_Sandalwood.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+	"feshener_beach_breeze" : {
+		"display_name" : "Beach Breeze Sea Freshner",
+
+		"world_texture" : preload("res://Art/2D/Item/SeaFreshener_BeachBreeze.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/SeaFreshener_BeachBreeze.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+	"freshener_sundrunk" : {
+		"display_name" : "Sun Drunk Sea Freshner",
+
+		"world_texture" : preload("res://Art/2D/Item/SeaFreshener_Sundrunk.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/SeaFreshener_Sundrunk.png"),
+		"cursor_scale" : 3.0,
+		"modifier_include" : []
+	},
+	"soda" : {
+		"display_name" : "Empty Eel Fizz",
+
+		"world_texture" : preload("res://Art/2D/Item/EelFizz_empty.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/EelFizz_empty.png"),
+		"cursor_scale" : 3.0,
+
+		ItemModifiers.FILLED : preload("res://Art/2D/Item/EelFizz.png"),
+		"modifier_include" : [ItemModifiers.FILLED]
+	},
+	"shake" : {
+		"display_name" : "Empty Shake",
+
+		"world_texture" : preload("res://Art/2D/Item/empty_shake_temp.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/empty_shake_temp.png"),
+		"cursor_scale" : 3.0,
+
+		ItemModifiers.FILLED: preload("res://Art/2D/Item/shake.png"),
+		"modifier_include" : [ItemModifiers.FILLED]
+	},
+	"coffee" : {
+		"display_name" : "Empty Flounder's Coffee",
+
+		"world_texture" : preload("res://Art/2D/Item/Flounders_Empty.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/Flounders_Empty.png"),
+		"cursor_scale" : 3.0,
+
+		ItemModifiers.FILLED: preload("res://Art/2D/Item/Flounders.png"),
+		"modifier_include" : [ItemModifiers.FILLED]
+	},
+	"fish_fillet" : {
+		"display_name" : "Frozen Fish O' Fillet",
+
+		"world_texture" : preload("res://Art/2D/Item/FishOfilet_Frozen.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/FishOfilet_Frozen.png"),
+		"cursor_scale" : 3.0,
+
+		ItemModifiers.COOKED : preload("res://Art/2D/Item/FishOfilet.png"),
+		"modifier_include" : [ItemModifiers.COOKED]
+	},
+	"hotdog" : {
+		"display_name" : "Frozen Lobster Dog",
+
+		"world_texture" : preload("res://Art/2D/Item/LobsterDog_fr.png"),
+		"world_scale" : 1.0,
+
+		"cursor_texture" : preload("res://Art/2D/Item/LobsterDog_fr.png"),
+		"cursor_scale" : 3.0,
+
+		ItemModifiers.COOKED : preload("res://Art/2D/Item/FishOfilet.png"),
+		"modifier_include" : []
+	}
+}
+
+func _init(_item_id : String, _modifiers : Dictionary = {}) -> void:
+	item_id = _item_id
+	for variable : String in ITEMS["cigs"].keys():
+		if self.get(variable) != null:
+			set(variable, ITEMS[_item_id][variable])
+
+	for mod : ItemModifiers in ItemModifiers.values():
+		if (mod in ITEMS[_item_id]["modifier_include"]) and _modifiers.has(mod) and _modifiers[mod]:
+			apply_modifier(mod)
+		else:
+			modifiers[mod] = false
+
+
+## check if this item object and another item object are essentially the same item
+func equals(other_item : Item, check_mods : bool = true) -> bool:
+	if other_item.item_id != item_id: return false
+	if check_mods:
+		for mod : ItemModifiers in ItemModifiers.values():
+			if modifiers[mod] != other_item.modifiers[mod]:
+				return false
+
+	return true
+
+
+func apply_modifier(mod : Item.ItemModifiers):
+	modifiers[mod] = true
+	for mod_instr : String in Item.ITEM_MODIFIER_LABELS[mod]:
+		if mod_instr.begins_with("-"):
+			mod_instr = mod_instr.replace("-","")
+			display_name.replace(mod_instr + " ", "")
+
+		else:
+			display_name = mod_instr + " " + display_name
+
+	return display_name
+
+
+## generates a new item request from the item pool, and runs the chances for each based on the chance dictionary
+static func pick_random_item(exclude : Array = [], weights : Dictionary = {}) -> Item:
+	var item : String = ""
+	var available_selections : Array = weights.keys()
+	var total_weight : float = 0.0
+	for key : String in weights.keys():
+		total_weight += weights[key]
+
+	while ((item in exclude or item == "") and not (available_selections.size() == 0 or Util.fzero(total_weight))):
+		var selection : float = randf_range(0.0, total_weight)
+		for key : String in available_selections:
+			selection -= weights[key]
+			if selection <= 0.0:
+				item = key
+
+				# here we prep for the next attempt if we need to do it
+				available_selections.erase(key)
+				total_weight -= weights[key]
+				break
+
+	var mods : Dictionary
+	for modifier : ItemModifiers in ItemModifiers.values():
+		mods[modifier] = modifier in ITEMS[item]["modifier_include"]
+		#mods[modifier] = randi_range(1, 100) <= chances[modifier]
+
+	var out : Item = Item.new(item, mods)
+	return out

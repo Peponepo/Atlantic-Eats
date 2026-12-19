@@ -1,6 +1,6 @@
 extends Node2D
 
-const TOOLTIP_OFFSET : float = -20.0
+const TOOLTIP_OFFSET : float = -0.0
 
 #@export var cursor_distance: float = 100.0
 @export var cursor_sensitivity: float = 0.5

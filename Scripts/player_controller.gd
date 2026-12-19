@@ -74,8 +74,8 @@ func _input(event):
 	
 	if (event.is_action_pressed("pick_up")) and held_item and cursor_raycast.is_colliding():
 		if can_cook:
-			held_item.modifiers[Item.ItemModifiers.COOKED] = true
-			held_item.display_name = "Cooked " + held_item.display_name
+			held_item.apply_modifier(Item.ItemModifiers.COOKED)
+			#held_item.display_name = "Cooked " + held_item.display_name
 		
 		elif cursor_raycast.get_collider().is_in_group("delivery"):
 			Global.customer_manager.submit_item(held_item)
@@ -138,26 +138,35 @@ func _process(delta):
 		var area : Area3D = cursor_raycast.get_collider()
 		if area is GrabbableItem:
 			hovered_item = area
-			UI.set_tooltip("[color=" + Global.COLORS["item"].to_html(false) + "]" + area.item.display_name)
+			UI.set_tooltip("[color=" + area.item.color.to_html(false) + "]" + area.item.display_name)
 		
-		prints(can_cook)
+		#prints(can_cook)
 			
 		if area.is_in_group("cook") and held_item:
-			if not Item.ItemModifiers.COOKED in held_item.modifier_exclude and not held_item.modifiers[Item.ItemModifiers.COOKED]:
-				UI.set_tooltip("Cook [color=" + Global.COLORS["item"].to_html(false) + "]" + held_item.display_name)
+			if Item.ItemModifiers.COOKED in held_item.modifier_include and not held_item.modifiers[Item.ItemModifiers.COOKED]:
+				UI.set_tooltip("Cook [color=" + held_item.color.to_html(false) + "]" + held_item.display_name)
 				can_cook = true
 			else:
-				UI.set_tooltip("Can't cook [color=" + Global.COLORS["item"].to_html(false) + "]" + held_item.display_name)
+				UI.set_tooltip("Can't cook [color=" + held_item.color.to_html(false) + "]" + held_item.display_name)
+		
+		if area.is_in_group("map"):
+			if Global.time_advancing:
+				UI.set_tooltip("[color=" + Global.COLORS["boring"].to_html(false) + "]Map")
+			else:
+				UI.set_tooltip("Map")
+		
+		if area.is_in_group("engine"):
+			UI.set_tooltip("Engine Room")
 				
-	
+		
 	var cursor_img : TextureRect = cursor.cursor_img
 	if held_item:
 		
 		cursor_img.modulate = Color.WHITE
 		cursor_img.texture = held_item.cursor_texture
 		cursor_img.scale = Vector2.ONE * held_item.cursor_scale
-		if held_item.modifiers[Item.ItemModifiers.COOKED]: 
-			cursor_img.modulate = Color(0.626, 0.626, 0.626, 1.0)
+		#if held_item.modifiers[Item.ItemModifiers.COOKED]: 
+			#cursor_img.modulate = Color(0.626, 0.626, 0.626, 1.0)
 		
 	
 	else: 

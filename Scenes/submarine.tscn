@@ -1,10 +1,16 @@
 [gd_scene format=3 uid="uid://b7jtu2hwioe2s"]
 
 [ext_resource type="PackedScene" uid="uid://buxfr82qgu0s6" path="res://Art/3D/Submarine.glb" id="1_hyx2r"]
+[ext_resource type="PackedScene" uid="uid://c6ukri226hb4y" path="res://Art/3D/SubmarineObjects/Fridge.glb" id="1_je60v"]
 [ext_resource type="PackedScene" uid="uid://bc63753wvisrt" path="res://Scenes/grabbable_item.tscn" id="2_74qfh"]
+[ext_resource type="PackedScene" uid="uid://yimtu34me7m1" path="res://Scenes/clock.tscn" id="2_tq48s"]
+[ext_resource type="PackedScene" uid="uid://dq5uyfja2vjwd" path="res://Art/3D/Submarine2.glb" id="3_ue3ij"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f1ltx"]
 size = Vector3(2.0478516, 2.0200195, 0.19824219)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ue3ij"]
+size = Vector3(0.12109375, 0.9411621, 0.62597656)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_74qfh"]
 size = Vector3(0.49621582, 0.07409668, 0.6069336)
@@ -14,28 +20,108 @@ transform = Transform3D(-2.066378, 0, -1.8064851e-07, 0, 2.066378, 0, 1.8064851e
 
 [node name="Model" type="Node3D" parent="." unique_id=298140425]
 
+[node name="Fridge" parent="Model" unique_id=1577734989 instance=ExtResource("1_je60v")]
+transform = Transform3D(0.216463, 0, 0.06526628, 0, 0.22608826, 0, -0.06526628, 0, 0.216463, -0.49046347, 0.2295968, -0.67111415)
+
 [node name="OmniLight3D" type="OmniLight3D" parent="Model" unique_id=1483883408]
 transform = Transform3D(0.48393854, 0, -7.1054274e-15, 0, 0.48393854, 0, 7.1054274e-15, 0, 0.48393854, -0.020333173, 0.05737233, -0.03581132)
 omni_range = 2.0776021
 
 [node name="Submarine" parent="Model" unique_id=531735892 instance=ExtResource("1_hyx2r")]
 transform = Transform3D(1, 0, -1.4210855e-14, 0, 1, 0, 1.4210855e-14, 0, 1, 0, 0, 0)
+visible = false
+
+[node name="Clock" parent="Model" unique_id=1182864659 instance=ExtResource("2_tq48s")]
+transform = Transform3D(-0.6537411, 0, 0.53243405, 0, 0.84312713, 0, -0.53243405, 0, -0.6537411, 0.7651893, 0.13500594, -0.53297436)
+
+[node name="Submarine2" parent="Model" unique_id=1842473752 instance=ExtResource("3_ue3ij")]
+transform = Transform3D(1, 0, -7.1054274e-15, 0, 1, 0, 7.1054274e-15, 0, 1, 0, 0.16472445, 0)
 
 [node name="Items" type="Node3D" parent="." unique_id=1917770635]
 
-[node name="GrabbableItem" parent="Items" unique_id=466594871 instance=ExtResource("2_74qfh")]
-transform = Transform3D(1, 0, -3.5527137e-14, 0, 1, 0, 3.5527137e-14, 0, 1, -0.4543276, 0.1035436, 0.55179435)
-item_id = "cigs"
-size = 0.105
-
-[node name="GrabbableItem2" parent="Items" unique_id=998125772 instance=ExtResource("2_74qfh")]
-transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, -1.0183147, 0.1035436, -0.5738799)
+[node name="Shake" parent="Items" unique_id=998125772 instance=ExtResource("2_74qfh")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, -0.9731663, 0.15421972, -0.3873374)
 item_id = "shake"
 size = 0.105
 
-[node name="GrabbableItem3" parent="Items" unique_id=1748294780 instance=ExtResource("2_74qfh")]
-transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, -0.35560757, 0.13620712, 0.7491275)
-item_id = "energy"
+[node name="Coffee" parent="Items" unique_id=684263640 instance=ExtResource("2_74qfh")]
+transform = Transform3D(0.63737553, 0.0076488815, -4.042988e-12, -0.0076488815, 0.63737553, -6.6868605e-10, -3.9790393e-12, 6.6868655e-10, 0.6374214, -0.7544326, 0.13186383, -0.4635751)
+item_id = "coffee"
+size = 0.105
+
+[node name="Soda" parent="Items" unique_id=1725234171 instance=ExtResource("2_74qfh")]
+transform = Transform3D(1.0113608, 0, -7.81597e-14, 0, 1.0113608, 0, 7.81597e-14, 0, 1.0113608, -0.8548147, 0.18354876, -0.6068106)
+item_id = "soda"
+size = 0.105
+
+[node name="FishOFillet" parent="Items" unique_id=329467771 instance=ExtResource("2_74qfh")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, -0.5523305, 0.29820853, -0.5511915)
+item_id = "fish_fillet"
+size = 0.105
+
+[node name="BullEnergy" parent="Items" unique_id=1691040191 instance=ExtResource("2_74qfh")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, -0.5523305, 0.11569256, -0.5511915)
+item_id = "bull_energy"
+size = 0.105
+
+[node name="LeviathanEnergy" parent="Items" unique_id=284242932 instance=ExtResource("2_74qfh")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, -0.37054783, 0.11569256, -0.5511915)
+item_id = "lev_energy"
+size = 0.105
+
+[node name="Hotdog" parent="Items" unique_id=1265535973 instance=ExtResource("2_74qfh")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, -0.38599494, 0.2903987, -0.5648198)
+item_id = "hotdog"
+size = 0.105
+
+[node name="ChipsBlue" parent="Items" unique_id=319330726 instance=ExtResource("2_74qfh")]
+transform = Transform3D(0.73779124, 0, -3.5527137e-14, 0, 0.73779124, 0, 3.5527137e-14, 0, 0.73779124, -0.8441278, 0.2574666, 0.8338805)
+item_id = "chips_blue"
+size = 0.035
+
+[node name="ChipsPurple" parent="Items" unique_id=2112367742 instance=ExtResource("2_74qfh")]
+transform = Transform3D(0.6796931, 0, -3.1974423e-14, 0, 0.6796931, 0, 3.1974423e-14, 0, 0.6796931, -0.9643777, 0.2437565, 0.86558837)
+item_id = "chips_purple"
+size = 0.0526
+
+[node name="ChipsRed" parent="Items" unique_id=726048499 instance=ExtResource("2_74qfh")]
+transform = Transform3D(0.6478147, 0, -4.2632564e-14, 0, 0.6478147, 0, 4.2632564e-14, 0, 0.6478147, -1.0695366, 0.24372138, 0.868753)
+item_id = "chips_red"
+size = 0.105
+
+[node name="SourGummies" parent="Items" unique_id=408533371 instance=ExtResource("2_74qfh")]
+transform = Transform3D(0.70163715, 0, -3.5527137e-14, 0, 0.70163715, 0, 3.5527137e-14, 0, 0.70163715, -0.9106632, 0.46804193, 0.7834722)
+item_id = "sour_gummies"
+size = 0.035
+
+[node name="Tacs" parent="Items" unique_id=589218844 instance=ExtResource("2_74qfh")]
+transform = Transform3D(0.60497254, 0, -3.907985e-14, 0, 0.60497254, 0, 3.907985e-14, 0, 0.60497254, -1.0194738, 0.466702, 0.7488203)
+item_id = "tacs"
+size = 0.0526
+
+[node name="Cigs" parent="Items" unique_id=1433083288 instance=ExtResource("2_74qfh")]
+transform = Transform3D(0.64944696, 0, -6.3948846e-14, 0, 0.64944696, 0, 6.3948846e-14, 0, 0.64944696, -0.84880716, 0.3472477, 0.7841955)
+item_id = "cigs"
+size = 0.105
+
+[node name="Gummies" parent="Items" unique_id=1597717349 instance=ExtResource("2_74qfh")]
+transform = Transform3D(0.6172062, 0, -3.1974423e-14, 0, 0.6172062, 0, 3.1974423e-14, 0, 0.6172062, -1.0401353, 0.34537587, 0.81859344)
+item_id = "gummies"
+size = 0.105
+
+[node name="FreshnerSundrunk" parent="Items" unique_id=1784802569 instance=ExtResource("2_74qfh")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, 0.55385906, 0.617047, 0.4608762)
+item_id = "freshener_sundrunk"
+size = 0.105
+
+[node name="FreshnerBeachBreeze" parent="Items" unique_id=1596485782 instance=ExtResource("2_74qfh")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, 0.35990623, 0.617047, 0.46087617)
+item_id = "feshener_beach_breeze"
+size = 0.105
+
+[node name="FreshnerSandalwood" parent="Items" unique_id=456909600 instance=ExtResource("2_74qfh")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, 0.18132044, 0.617047, 0.46087617)
+item_id = "feshener_sandalwood"
 size = 0.105
 
 [node name="ItemProcessing" type="Node3D" parent="." unique_id=982000703]
@@ -46,6 +132,27 @@ transform = Transform3D(1, 0, -1.4210855e-14, 0, 1, 0, 1.4210855e-14, 0, 1, -1.2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ItemProcessing/DeliveryArea" unique_id=447510686]
 transform = Transform3D(1, 2.7120274e-08, 4.312973e-09, -2.712026e-08, 0.9506649, 0.3102198, 4.313094e-09, -0.3102198, 0.9506649, -1.2255654e-08, 0.49824208, -0.26069045)
 shape = SubResource("BoxShape3D_f1ltx")
+
+[node name="DeliveryArea2" type="Area3D" parent="ItemProcessing" unique_id=730763407 groups=["delivery"]]
+transform = Transform3D(1, 0, -1.4210855e-14, 0, 1, 0, 1.4210855e-14, 0, 1, -1.2685457e-07, 0, 1.4510472)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemProcessing/DeliveryArea2" unique_id=1632221852]
+transform = Transform3D(1, 2.7120274e-08, 4.312973e-09, -2.712026e-08, 0.9506649, 0.3102198, 4.313094e-09, -0.3102198, 0.9506649, -1.2255654e-08, 0.49824208, -0.26069045)
+shape = SubResource("BoxShape3D_f1ltx")
+
+[node name="Map" type="Area3D" parent="ItemProcessing" unique_id=1599334355 groups=["map"]]
+transform = Transform3D(1, 0, -4.2632564e-14, 0, 1, 0, 4.2632564e-14, 0, 1, -1.2843735, 0, -0.032330092)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemProcessing/Map" unique_id=186433922]
+transform = Transform3D(1, 0, -7.219114e-12, 0, 1, 0, 7.219114e-12, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_ue3ij")
+
+[node name="EngineRoom" type="Area3D" parent="ItemProcessing" unique_id=1319378264 groups=["engine"]]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, 1.4999464, 0, 0.0031049151)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemProcessing/EngineRoom" unique_id=1848180771]
+transform = Transform3D(1, 0, -7.219114e-12, 0, 1, 0, 7.219114e-12, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_ue3ij")
 
 [node name="CookArea" type="Area3D" parent="ItemProcessing" unique_id=449187746 groups=["cook", "process"]]
 transform = Transform3D(1, 0, -3.5527137e-14, 0, 1, 0, 3.5527137e-14, 0, 1, 1.553423e-08, 0, -0.17769088)

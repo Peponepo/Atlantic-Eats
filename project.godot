@@ -37,6 +37,8 @@ window/stretch/aspect="expand"
 delivery=""
 cook=""
 process=""
+engine=""
+map=""
 
 [input]
 
@@ -75,3 +77,4 @@ pick_up={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+lights_and_shadows/directional_shadow/size=4563

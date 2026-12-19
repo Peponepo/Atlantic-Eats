@@ -30,6 +30,8 @@ func _ready() -> void:
 
 var prev_facing : Player.Facing
 func _process(delta: float) -> void:
+	
+	
 	if dialog_box.text == "": return
 	dialog.modulate.a = lerpf(dialog.modulate.a, DIALOG_HIDE_AMOUNT if cursor_holder.global_position.y > dialog_hide_marker.global_position.y else 1.0, delta * DIALOG_HIDE_SPEED) 
 	var camera : Camera3D = Global.player.camera
@@ -54,7 +56,7 @@ func _process(delta: float) -> void:
 	prev_facing = facing
 
 func _show_dialog(from_left : bool):
-	print(from_left)
+	#print(from_left)
 	dialog_bubble_shown.emit(true, from_left)
 	dialog_animations.play("appearR" if from_left else "appearL")
 	dialog_extention.show()

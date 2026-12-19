@@ -25,7 +25,6 @@ var front_customer : Customer:
 
 func _ready() -> void:
 	Global.customer_manager = self
-	Settings.set_setting("motion_sickness", true)
 	add_new_customer("level1")
 	add_new_customer("level1")
 	add_new_customer("level1")
@@ -63,6 +62,7 @@ func add_new_customer(pool : String) -> void:
 	add_child(inst)
 
 var anything_submitted_correct : bool = false
+var anything_submitted_imperfect : bool = false
 func submit_item(item : Item):
 	if current_ask.size() == 0 : return
 	print("item submitted: ", item.item_id)
@@ -71,7 +71,8 @@ func submit_item(item : Item):
 		if item.equals(asked_item, true):
 			current_ask.remove_at(asked_item_index)
 			if current_ask.size() == 0:
-				complete_customer("good")
+				if anything_submitted_imperfect: complete_customer("okay")
+				else : complete_customer("good")
 			else:
 				anything_submitted_correct = true
 				front_customer.talk("feedback")
@@ -79,10 +80,18 @@ func submit_item(item : Item):
 			return
 		
 		elif item.equals(asked_item, false):
-			complete_customer("okay")
+			current_ask.remove_at(asked_item_index)
+			print("not really")
+			if current_ask.size() == 0:
+				complete_customer("okay")
+			else:
+				anything_submitted_imperfect = true
+				front_customer.talk("feedback")
+				
+			#complete_customer("okay")
 			return
 	
-	if anything_submitted_correct:
+	if anything_submitted_correct and not anything_submitted_imperfect:
 		complete_customer("okay")
 	else:
 		complete_customer("bad")
