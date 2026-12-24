@@ -7,8 +7,8 @@ const CUSTOMER_POOL : Dictionary = {
 		# the chance of each item to be picked - so with {"cigs" : 2.0, "energy" : 1.0, "shake" : 1.0}, cigs will appear as a request about twice as often as energy drinks or shakes 
 		"item_weights" : {
 			"cigs" : 2.0, 
-			"bull_energy" : 1.0, 
-			"lev_energy" : 1.0,
+			"bull_energy" : 0.5, 
+			"lev_energy" : 0.5,
 			"chips_blue" : 0.333,
 			"chips_purple" : 0.333,
 			"chips_red" : 0.333,
@@ -89,7 +89,7 @@ const CUSTOMER_POOL : Dictionary = {
 }
 
 ### CUSTOMER LOGIC
-const DEFAULT_WALK_SPEED : float = 2.0 * 10.0
+const DEFAULT_WALK_SPEED : float = 2.0 * 5.0
 const ACCEL : float = 1.0
 const DIST_MAX : float = 0.05
 

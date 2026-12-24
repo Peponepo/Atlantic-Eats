@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dcff31ygp5rrr"]
+
+[ext_resource type="Script" uid="uid://bltl6vrqif7b4" path="res://Scripts/item_store.gd" id="1_gbg5a"]
+[ext_resource type="Texture2D" uid="uid://djgkrrp85ywcb" path="res://Art/2D/Item/BullShark.png" id="2_gbg5a"]
+
+[sub_resource type="Gradient" id="Gradient_utn5f"]
+offsets = PackedFloat32Array(0.6443662, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.49019608, 0.5647059, 0.3137255, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xb1vn"]
+resource_local_to_scene = true
+radius = 0.074493214
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0atgc"]
+shading_mode = 0
+albedo_color = Color(0.063257754, 0.07590256, 0.07590362, 1)
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_g32ke"]
+material = SubResource("StandardMaterial3D_0atgc")
+radius = 0.002
+height = 0.004
+radial_segments = 6
+rings = 5
+
+[sub_resource type="Curve" id="Curve_r0ru7"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.13051824, 0.95780593), 0.0, 0.0, 0, 0, Vector2(0.5163148, 1), 0.021895558, 0.021895558, 0, 0, Vector2(0.8387716, 0.9746835), 0.0, 0.0, 0, 0, Vector2(1, 0.004219413), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[node name="ItemStore" type="Area3D" unique_id=918660631]
+script = ExtResource("1_gbg5a")
+spoil_gradient = SubResource("Gradient_utn5f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1255749016]
+transform = Transform3D(1, 0, -2.494005e-12, 0, 1, 0, 2.494005e-12, 0, 1, 0, -0.04298885, 0)
+shape = SubResource("SphereShape3D_xb1vn")
+debug_color = Color(0.87734646, 0.58203965, 0.60579157, 1)
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=690710480]
+unique_name_in_owner = true
+transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -0.017051682, 0)
+pixel_size = 0.0001
+billboard = 2
+texture = ExtResource("2_gbg5a")
+
+[node name="Flies" type="CPUParticles3D" parent="." unique_id=116634371]
+amount = 5
+lifetime = 8.81
+speed_scale = 9.0
+lifetime_randomness = 0.33
+fract_delta = false
+mesh = SubResource("SphereMesh_g32ke")
+emission_shape = 1
+emission_sphere_radius = 0.13
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.1
+angular_velocity_max = 7.0
+radial_accel_min = -0.2
+tangential_accel_min = 31.1
+tangential_accel_max = 31.1
+angle_min = -567.0
+angle_max = 140.0
+scale_amount_min = 2.0
+scale_amount_max = 2.7
+scale_amount_curve = SubResource("Curve_r0ru7")
+
+[connection signal="hover" from="." to="." method="_on_hover"]
+[connection signal="interact" from="." to="." method="_on_interact"]

@@ -7,6 +7,7 @@ extends Control
 @onready var dialog_animations: AnimationPlayer = %DialogAnimations
 @onready var dialog_box: RichTextLabel = %DialogBox
 
+
 const DIALOG_HIDE_AMOUNT : float = 0.3
 const DIALOG_HIDE_SPEED : float = 10.0
 
@@ -30,8 +31,6 @@ func _ready() -> void:
 
 var prev_facing : Player.Facing
 func _process(delta: float) -> void:
-	
-	
 	if dialog_box.text == "": return
 	dialog.modulate.a = lerpf(dialog.modulate.a, DIALOG_HIDE_AMOUNT if cursor_holder.global_position.y > dialog_hide_marker.global_position.y else 1.0, delta * DIALOG_HIDE_SPEED) 
 	var camera : Camera3D = Global.player.camera

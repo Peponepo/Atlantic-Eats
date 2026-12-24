@@ -9,6 +9,7 @@ const TOOLTIP_OFFSET : float = -0.0
 
 @onready var cursor_img: TextureRect = %Cursor
 @onready var tooltip: RichTextLabel = %ToolTip
+@onready var flies: CPUParticles2D = %Flies
 
 var target_offset := Vector2.ZERO
 
@@ -23,6 +24,14 @@ func _input(event):
 
 func _process(delta):
 	var target_position = Util.window_center + target_offset
+	
+	if player.held_item and player.held_item.modifiers[Item.ItemModifiers.SPOILED]:
+		flies.emitting = true
+		cursor_img.self_modulate = Global.COLORS.spoiled
+	
+	else:
+		flies.emitting = false
+		cursor_img.self_modulate = Color.WHITE
 	
 	if player.view_animating:
 		var weight = (smoothness * delta)

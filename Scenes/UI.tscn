@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://c2pjdgbvf6s4g" path="res://Art/UI/DialogExt2.png" id="5_48q88"]
 [ext_resource type="Shader" uid="uid://ce31ltghm56o1" path="res://GodotUtils/Shaders/WibbleWobble/wobble_text.gdshader" id="5_xjg7p"]
 
+[sub_resource type="Curve" id="Curve_88b04"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.17515925, 0.9787986), 0.0, 0.0, 0, 0, Vector2(0.7834395, 0.99646646), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
 [sub_resource type="Animation" id="Animation_xjg7p"]
 length = 0.001
 tracks/0/type = "value"
@@ -231,9 +235,9 @@ unique_name_in_owner = true
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -181.0
+offset_left = -326.0
 offset_top = 16.0
-offset_right = 181.0
+offset_right = 326.0
 offset_bottom = 62.000042
 grow_horizontal = 2
 theme = ExtResource("4_qwshj")
@@ -241,7 +245,28 @@ theme_override_constants/outline_size = 10
 theme_override_font_sizes/normal_font_size = 23
 bbcode_enabled = true
 text = "[color=orange]Marlinboros"
+scroll_active = false
 horizontal_alignment = 1
+
+[node name="Flies" type="CPUParticles2D" parent="CursorHolder" unique_id=865366060]
+unique_name_in_owner = true
+self_modulate = Color(0.07776702, 0.11212105, 0.08469681, 1)
+emitting = false
+amount = 4
+lifetime = 6.97
+speed_scale = 4.76
+emission_shape = 1
+emission_sphere_radius = 21.57
+gravity = Vector2(0, 0)
+orbit_velocity_min = -0.2
+orbit_velocity_max = 0.2
+radial_accel_min = -100.0
+radial_accel_max = -7.05
+tangential_accel_min = 9.7
+tangential_accel_max = 9.8
+scale_amount_min = 3.7
+scale_amount_max = 5.7
+scale_amount_curve = SubResource("Curve_88b04")
 
 [node name="DialogAnimations" type="AnimationPlayer" parent="." unique_id=22530367]
 unique_name_in_owner = true

@@ -8,13 +8,16 @@ const COLORS : Dictionary[String, Color] = {
 	"bad" : Color("ff4545"),
 	"good" : Color("31CB83"),
 	"interesting" : Color("7345FF"),
-	"boring" : Color("353642")
+	"boring" : Color("353642"),
+	"spoiled" : Color("7d9050")
 }
 
 
 var customer_manager : CustomerManager
 var player : Player
 var clock : Clock
+
+var interactable : Interactable
 
 const MIN_PER_DAY : float = 12.0
 const DAY_START : float = 9.0  # 9am

@@ -66,8 +66,14 @@ var anything_submitted_imperfect : bool = false
 func submit_item(item : Item):
 	if current_ask.size() == 0 : return
 	print("item submitted: ", item.item_id)
+	if item.has_modifier(Item.ItemModifiers.SPOILED): 
+		complete_customer("bad")
+		return
+	
 	for asked_item_index : int in current_ask.size():
 		var asked_item : Item = current_ask[asked_item_index]
+		
+		
 		if item.equals(asked_item, true):
 			current_ask.remove_at(asked_item_index)
 			if current_ask.size() == 0:
@@ -82,9 +88,11 @@ func submit_item(item : Item):
 		elif item.equals(asked_item, false):
 			current_ask.remove_at(asked_item_index)
 			print("not really")
+			
 			if current_ask.size() == 0:
 				complete_customer("okay")
 			else:
+				
 				anything_submitted_imperfect = true
 				front_customer.talk("feedback")
 				
@@ -102,6 +110,7 @@ func complete_customer(end_catagory : String):
 	assert(front_customer != null, "No customers to complete")
 	current_ask = []
 	anything_submitted_correct = false
+	anything_submitted_imperfect = false
 	front_customer.talk("closer_" + end_catagory)
 	var to_move : Customer = customer_queue.pop_front()
 	hold_line = true

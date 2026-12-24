@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bc63753wvisrt" path="res://Scenes/grabbable_item.tscn" id="2_74qfh"]
 [ext_resource type="PackedScene" uid="uid://yimtu34me7m1" path="res://Scenes/clock.tscn" id="2_tq48s"]
 [ext_resource type="PackedScene" uid="uid://dq5uyfja2vjwd" path="res://Art/3D/Submarine2.glb" id="3_ue3ij"]
+[ext_resource type="PackedScene" uid="uid://dcff31ygp5rrr" path="res://Scenes/item_store.tscn" id="6_a07w3"]
+[ext_resource type="PackedScene" uid="uid://cjk6hy6r6h6c4" path="res://Scenes/item_cook.tscn" id="6_s8co7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f1ltx"]
 size = Vector3(2.0478516, 2.0200195, 0.19824219)
@@ -126,6 +128,36 @@ size = 0.105
 
 [node name="ItemProcessing" type="Node3D" parent="." unique_id=982000703]
 
+[node name="ItemCook" parent="ItemProcessing" unique_id=918660631 instance=ExtResource("6_s8co7")]
+transform = Transform3D(0.64824563, 0, -1.4210855e-14, 0, 0.64824563, 0, 1.4210855e-14, 0, 0.64824563, -0.15158337, 0.08672379, -0.4407793)
+
+[node name="ItemCook2" parent="ItemProcessing" unique_id=466208483 instance=ExtResource("6_s8co7")]
+transform = Transform3D(0.64824563, 0, -1.4210855e-14, 0, 0.64824563, 0, 1.4210855e-14, 0, 0.64824563, -0.15158337, 0.08672379, -0.5969606)
+
+[node name="ItemCook3" parent="ItemProcessing" unique_id=1020875637 instance=ExtResource("6_s8co7")]
+transform = Transform3D(0.64824563, 0, -1.4210855e-14, 0, 0.64824563, 0, 1.4210855e-14, 0, 0.64824563, 0.03498661, 0.08672379, -0.4407793)
+
+[node name="ItemCook4" parent="ItemProcessing" unique_id=708032689 instance=ExtResource("6_s8co7")]
+transform = Transform3D(0.64824563, 0, -1.4210855e-14, 0, 0.64824563, 0, 1.4210855e-14, 0, 0.64824563, 0.03498661, 0.08672379, -0.59696066)
+
+[node name="ItemCook5" parent="ItemProcessing" unique_id=452707174 instance=ExtResource("6_s8co7")]
+transform = Transform3D(0.64824563, 0, -1.4210855e-14, 0, 0.64824563, 0, 1.4210855e-14, 0, 0.64824563, 0.18673937, 0.08672379, -0.44077927)
+
+[node name="ItemCook6" parent="ItemProcessing" unique_id=1160984282 instance=ExtResource("6_s8co7")]
+transform = Transform3D(0.64824563, 0, -1.4210855e-14, 0, 0.64824563, 0, 1.4210855e-14, 0, 0.64824563, 0.18673937, 0.08672379, -0.5969607)
+
+[node name="ItemStore" parent="ItemProcessing" unique_id=740879435 instance=ExtResource("6_a07w3")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, 0.5882129, 0.27116004, -0.6687563)
+
+[node name="ItemStore2" parent="ItemProcessing" unique_id=790760744 instance=ExtResource("6_a07w3")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, 0.37686524, 0.2771007, -0.675954)
+
+[node name="ItemStore3" parent="ItemProcessing" unique_id=1010617627 instance=ExtResource("6_a07w3")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, 0.38063794, 0.19183485, -0.5213857)
+
+[node name="ItemStore4" parent="ItemProcessing" unique_id=1484450456 instance=ExtResource("6_a07w3")]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, 0.59948105, 0.19156814, -0.5255498)
+
 [node name="DeliveryArea" type="Area3D" parent="ItemProcessing" unique_id=1917582811 groups=["delivery"]]
 transform = Transform3D(1, 0, -1.4210855e-14, 0, 1, 0, 1.4210855e-14, 0, 1, -1.2685457e-07, 0, 1.4510472)
 
@@ -155,8 +187,16 @@ transform = Transform3D(1, 0, -7.219114e-12, 0, 1, 0, 7.219114e-12, 0, 1, 0, 0, 
 shape = SubResource("BoxShape3D_ue3ij")
 
 [node name="CookArea" type="Area3D" parent="ItemProcessing" unique_id=449187746 groups=["cook", "process"]]
-transform = Transform3D(1, 0, -3.5527137e-14, 0, 1, 0, 3.5527137e-14, 0, 1, 1.553423e-08, 0, -0.17769088)
+transform = Transform3D(1, 0, -4.2632564e-14, 0, 1, 0, 4.2632564e-14, 0, 1, 1.553423e-08, 2.6842837, -0.17769088)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ItemProcessing/CookArea" unique_id=695186981]
 transform = Transform3D(1, 0, -1.4210855e-14, 0, 1, 0, 1.4210855e-14, 0, 1, 0.005798298, 0.030651724, -0.4650362)
 shape = SubResource("BoxShape3D_74qfh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ItemProcessing" unique_id=820924587]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, 0.4897649, 0.09725997, -0.6435892)
+size = Vector3(0.32128906, 0.008911133, 0.3569336)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="ItemProcessing" unique_id=1744440858]
+transform = Transform3D(1, 0, -4.973799e-14, 0, 1, 0, 4.973799e-14, 0, 1, 0.4897649, 0.1400151, -0.7193339)
+size = Vector3(0.32128906, 0.09442139, 0.20544434)

@@ -16,12 +16,15 @@ var color : Color
 enum ItemModifiers {
 	COOKED,
 	FILLED,
-	
+	SPOILED,
+	BURNT
 }
 
 const ITEM_MODIFIER_LABELS : Dictionary[ItemModifiers, Array] = {
 	ItemModifiers.COOKED : ["-Frozen", "Cooked"],
 	ItemModifiers.FILLED : ["-Empty"],
+	ItemModifiers.SPOILED : ["-Cooked", "Spoiled"],
+	ItemModifiers.BURNT : ["-Cooked", "Burnt"]
 }
 
 ## All the items in the game and the data associated with them
@@ -248,6 +251,9 @@ const SIMILAR_ITEMS : Array[Array] = [
 	["chips_blue", "chips_purple", "chips_red"]
 ]
 
+var spoil_timer = -1.0
+var cook_timer = -INF
+
 func _init(_item_id : String, _modifiers : Dictionary = {}) -> void:
 	item_id = _item_id
 	for variable : String in ITEMS["cigs"].keys():
@@ -303,6 +309,8 @@ func apply_modifier(mod : Item.ItemModifiers):
 	
 	return display_name
 
+func has_modifier(modifier : ItemModifiers) -> bool:
+	return modifiers[modifier]
 
 ## generates a new item request from the item pool, and runs the chances for each based on the chance dictionary
 static func pick_random_item(exclude : Array = [], weights : Dictionary = {}) -> Item:

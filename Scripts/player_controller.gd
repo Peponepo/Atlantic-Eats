@@ -31,7 +31,6 @@ var cursor: Node2D
 const MAX_GRAB_DIST = 40.0
 
 var target_rotation: float = 0.0
-var hovered_item : GrabbableItem
 var held_item : Item
 var view_animating : bool = false
 var tween : Tween
@@ -82,11 +81,7 @@ func _input(event):
 			held_item = null
 	
 	elif event.is_action_pressed("pick_up"):
-		if hovered_item and not held_item:
-			held_item = Item.new(hovered_item.item.item_id)
-			print("held ", hovered_item.item.display_name)
-		
-		elif held_item:
+		if held_item:
 			held_item = null
 			print("unheld")
 	
@@ -96,6 +91,12 @@ func _input(event):
 		#held_item = null
 		#print("unheld")
 
+func _on_grabbable_item_click(obj : Interactable):
+	print("interact recive")
+	if obj is GrabbableItem and not held_item:
+		await get_tree().process_frame
+		held_item = Item.new(obj.item.item_id)
+		print("held ", obj.item.display_name)
 
 func _ready() -> void:
 	UI.set_player(self)
@@ -105,7 +106,8 @@ func _ready() -> void:
 func _process(delta):
 	# calc camera lean
 	var lean_dir : Vector2 = (-cursor.target_offset) * lean_speed
-	if not Settings.get_setting("motion_sickness"): target_lean.x = clamp(lean_dir.x - sign(lean_dir.x) * lean_deadzone.x, -max_lean.x, max_lean.x) if abs(lean_dir.x) > lean_deadzone.x else 0.0
+	#if not Settings.get_setting("motion_sickness"):
+	target_lean.x = clamp(lean_dir.x - sign(lean_dir.x) * lean_deadzone.x, -max_lean.x, max_lean.x) if abs(lean_dir.x) > lean_deadzone.x else 0.0
 	target_lean.y = clamp(lean_dir.y - sign(lean_dir.y) * lean_deadzone.y, -max_lean.y, max_lean.y) if abs(lean_dir.y) > lean_deadzone.y else 0.0
 	
 	camera.rotation.x = lerp_angle(
@@ -114,7 +116,7 @@ func _process(delta):
 		snap_cursor * delta
 	)
 
-	camera.rotation.z = lerp_angle(
+	camera.rotation.y =  20.0 * lerp_angle(
 		camera.rotation.z,
 		deg_to_rad(target_lean.x),
 		snap_cursor * delta
@@ -132,16 +134,16 @@ func _process(delta):
 	cursor_normal = cursor_normal.rotated(Vector3.UP, -camera.global_rotation.y) # correct for parent rotation
 	cursor_raycast.target_position = cursor_normal * MAX_GRAB_DIST
 	cursor_raycast.force_raycast_update()
-	hovered_item = null
 	can_cook = false
 	if cursor_raycast.is_colliding():
 		var area : Area3D = cursor_raycast.get_collider()
-		if area is GrabbableItem:
-			hovered_item = area
-			UI.set_tooltip("[color=" + area.item.color.to_html(false) + "]" + area.item.display_name)
-		
+		if area is Interactable:
+			if Global.interactable: Global.interactable.set_hover(false)
+			area.set_hover(true)
+			if area is GrabbableItem and not area.interact.is_connected(_on_grabbable_item_click):
+				area.interact.connect(_on_grabbable_item_click)
 		#prints(can_cook)
-			
+		
 		if area.is_in_group("cook") and held_item:
 			if Item.ItemModifiers.COOKED in held_item.modifier_include and not held_item.modifiers[Item.ItemModifiers.COOKED]:
 				UI.set_tooltip("Cook [color=" + held_item.color.to_html(false) + "]" + held_item.display_name)
@@ -158,7 +160,10 @@ func _process(delta):
 		if area.is_in_group("engine"):
 			UI.set_tooltip("Engine Room")
 				
-		
+	
+	if (not cursor_raycast.is_colliding() or not cursor_raycast.get_collider() is Interactable) and Global.interactable:
+		Global.interactable.set_hover(false)
+	
 	var cursor_img : TextureRect = cursor.cursor_img
 	if held_item:
 		
