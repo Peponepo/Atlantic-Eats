@@ -16,7 +16,9 @@ const COLORS : Dictionary[String, Color] = {
 var customer_manager : CustomerManager
 var player : Player
 var clock : Clock
+var map_screen : MapScreen
 
+var curr_inspectable : Inspectable
 var interactable : Interactable
 
 const MIN_PER_DAY : float = 12.0
@@ -32,7 +34,7 @@ var time : float
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	day_end.connect(_on_day_end)
-	start_new_day()
+	#start_new_day()
 
 func get_timescale() -> float:
 	var day_time : float = (DAY_END - DAY_START) * 3600.0

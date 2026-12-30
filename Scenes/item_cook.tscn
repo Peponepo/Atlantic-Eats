@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cjk6hy6r6h6c4"]
 
-[ext_resource type="Script" uid="uid://bs64kc5bhu37i" path="res://Scenes/item_cook.gd" id="1_ynco0"]
+[ext_resource type="Script" uid="uid://bs64kc5bhu37i" path="res://Scripts/item_cook.gd" id="1_ynco0"]
 [ext_resource type="Texture2D" uid="uid://4hb8wi8xgru6" path="res://Art/2D/Item/FishOfilet.png" id="2_s1m84"]
 [ext_resource type="Texture2D" uid="uid://be03en1y8s0h2" path="res://Art/2D/Item/FishOfilet_Frozen.png" id="3_hht17"]
 

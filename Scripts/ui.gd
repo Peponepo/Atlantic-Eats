@@ -6,7 +6,11 @@ extends Control
 @onready var dialog_extention: TextureRect = %DialogExtention
 @onready var dialog_animations: AnimationPlayer = %DialogAnimations
 @onready var dialog_box: RichTextLabel = %DialogBox
+@onready var fade_to_black_rect: ColorRect = %FadeToBlackRect
 
+enum Transition {
+	FADE_BLACK
+}
 
 const DIALOG_HIDE_AMOUNT : float = 0.3
 const DIALOG_HIDE_SPEED : float = 10.0
@@ -15,6 +19,7 @@ const DIALOG_EXT_SIDE = preload("uid://c2pjdgbvf6s4g")
 const DIALOG_EXT_DOWN = preload("uid://cww5bidugs1xa")
 
 const DIALOG_EXT_SNAP : float = 10.0
+
 @export var ext_start : float
 @export var ext_end: float
 
@@ -96,3 +101,13 @@ func set_player(to : Node3D):
 
 func set_tooltip(to : String):
 	cursor_holder.tooltip.text = to
+
+func transition_in(method : Transition, time : float):
+	match method:
+		Transition.FADE_BLACK:
+			await Util.fade_in_modulate(fade_to_black_rect, time, true).finished
+
+func transition_out(method : Transition, time : float):
+	match method:
+		Transition.FADE_BLACK:
+			await Util.fade_out_modulate(fade_to_black_rect, time, true).finished

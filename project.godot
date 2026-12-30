@@ -39,6 +39,8 @@ cook=""
 process=""
 engine=""
 map=""
+main=""
+map_console=""
 
 [input]
 

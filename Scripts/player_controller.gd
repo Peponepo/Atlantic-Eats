@@ -38,6 +38,9 @@ var can_cook :bool = false
 
 var rotation_direction : Facing = Facing.FRONT
 
+const DEFAULT_CAMERA_POSITION : Vector3 = Vector3(0.0, -0.142, 0.0)
+const DEFUALT_CAMERA_SNAP : float = 7.0
+
 func rotate_to(angle : float):
 	angle = deg_to_rad(angle)
 	target_rotation += angle
@@ -102,25 +105,24 @@ func _ready() -> void:
 	UI.set_player(self)
 	Global.player = self
 	cursor = UI.cursor_holder
+	
+	UI.transition_out(UI.Transition.FADE_BLACK, 0.5)
 
 func _process(delta):
+	if Global.curr_inspectable and Global.curr_inspectable.inspecting: return
+	camera.position = lerp(camera.position, DEFAULT_CAMERA_POSITION, delta * DEFUALT_CAMERA_SNAP)
+	
 	# calc camera lean
-	var lean_dir : Vector2 = (-cursor.target_offset) * lean_speed
 	#if not Settings.get_setting("motion_sickness"):
+	
+	var lean_dir : Vector2 = (-cursor.target_offset) * lean_speed
+	
 	target_lean.x = clamp(lean_dir.x - sign(lean_dir.x) * lean_deadzone.x, -max_lean.x, max_lean.x) if abs(lean_dir.x) > lean_deadzone.x else 0.0
 	target_lean.y = clamp(lean_dir.y - sign(lean_dir.y) * lean_deadzone.y, -max_lean.y, max_lean.y) if abs(lean_dir.y) > lean_deadzone.y else 0.0
 	
-	camera.rotation.x = lerp_angle(
-		camera.rotation.x,
-		deg_to_rad(target_lean.y),
-		snap_cursor * delta
-	)
-
-	camera.rotation.y =  20.0 * lerp_angle(
-		camera.rotation.z,
-		deg_to_rad(target_lean.x),
-		snap_cursor * delta
-	)
+	camera.rotation.x = lerp_angle( camera.rotation.x, deg_to_rad(target_lean.y), snap_cursor * delta)
+	camera.rotation.y =  lerp_angle(camera.rotation.y, deg_to_rad(target_lean.x), snap_cursor * delta)
+	camera.rotation.z = lerp_angle(camera.rotation.z, 0.0, delta * DEFUALT_CAMERA_SNAP)
 	
 	var edge_dist : float = Util.window_center.x - abs(cursor.target_offset.x)
 	if edge_dist < cursor_turn_dist: 
@@ -135,7 +137,7 @@ func _process(delta):
 	cursor_raycast.target_position = cursor_normal * MAX_GRAB_DIST
 	cursor_raycast.force_raycast_update()
 	can_cook = false
-	if cursor_raycast.is_colliding():
+	if cursor_raycast.is_colliding() and cursor_raycast.enabled:
 		var area : Area3D = cursor_raycast.get_collider()
 		if area is Interactable:
 			if Global.interactable: Global.interactable.set_hover(false)
@@ -156,17 +158,25 @@ func _process(delta):
 				UI.set_tooltip("[color=" + Global.COLORS["boring"].to_html(false) + "]Map")
 			else:
 				UI.set_tooltip("Map")
+				if Input.is_action_just_pressed("pick_up"):
+					move_to_loc(Location.MAP)
+		
 		
 		if area.is_in_group("engine"):
 			UI.set_tooltip("Engine Room")
-				
+			if Input.is_action_just_pressed("pick_up"):
+				move_to_loc(Location.ENGINE)
+		
+		if area.is_in_group("main"):
+			UI.set_tooltip("Selling Floor")
+			if Input.is_action_just_pressed("pick_up"):
+				move_to_loc(Location.MAIN)
 	
 	if (not cursor_raycast.is_colliding() or not cursor_raycast.get_collider() is Interactable) and Global.interactable:
 		Global.interactable.set_hover(false)
 	
 	var cursor_img : TextureRect = cursor.cursor_img
 	if held_item:
-		
 		cursor_img.modulate = Color.WHITE
 		cursor_img.texture = held_item.cursor_texture
 		cursor_img.scale = Vector2.ONE * held_item.cursor_scale
@@ -184,5 +194,35 @@ func _process(delta):
 		#deg_to_rad(target_rotation),
 		#1.0 - exp(-turn_speed * delta)
 	#)
+
+enum Location {
+	MAIN,
+	MAP,
+	MAP_SCREEN,
+	ENGINE
+}
+
+const FOCUS_FOV : float = 75.0
+const RELAX_FOV : float = 90.0
+
+const LOCATION_POSITIONS : Dictionary[Location, Vector3] = {
+	Location.MAIN: Vector3(0.0268, 1.5594, 0.1391),
+	Location.MAP: Vector3(5.3381, 1.5594, 0.1391),
+	Location.ENGINE: Vector3(-3.8828, 1.5594, 0.1391)
+}
+
+func move_to_loc(loc : Location):
+	cursor_raycast.enabled = false
+	await UI.transition_in(UI.Transition.FADE_BLACK, 0.5)
+	position = LOCATION_POSITIONS[loc]
+	Util.tween(camera, "fov", FOCUS_FOV if loc == Location.MAIN else RELAX_FOV, 0.5, Tween.EASE_OUT, Tween.TRANS_CUBIC)
+	cursor_raycast.enabled = true
+	await UI.transition_out(UI.Transition.FADE_BLACK, 0.5)
 	
-	
+	#match loc:
+		#Location.MAIN:
+			#
+		#Location.MAP:
+			#pass
+		#Location.ENGINE:
+			#pass

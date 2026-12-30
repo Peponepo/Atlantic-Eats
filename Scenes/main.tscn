@@ -25,7 +25,7 @@ mesh = SubResource("QuadMesh_qnxwq")
 surface_material_override/0 = SubResource("StandardMaterial3D_vgqql")
 
 [node name="Player" parent="." unique_id=1561232060 instance=ExtResource("1_jjgbg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026848793, 1.559407, 0.13910866)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0268, 1.5594, 0.1391)
 cursor_default_tex = ExtResource("2_8gbba")
 
 [node name="Submarine" parent="." unique_id=1464695237 instance=ExtResource("2_bo1nx")]

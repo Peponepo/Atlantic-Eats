@@ -3,27 +3,33 @@ extends Node2D
 const TOOLTIP_OFFSET : float = -0.0
 
 #@export var cursor_distance: float = 100.0
+
+@export var active : bool = true
 @export var cursor_sensitivity: float = 0.5
 @export var smoothness: float = 8.0
 @export var player: Player
+
 
 @onready var cursor_img: TextureRect = %Cursor
 @onready var tooltip: RichTextLabel = %ToolTip
 @onready var flies: CPUParticles2D = %Flies
 
 var target_offset := Vector2.ZERO
+var window_center : Vector2:
+	get(): return get_viewport_rect().size / 2.0
 
 func _ready():
-	position = Util.window_center
+	position = window_center
 
 func _input(event):
-	if event is InputEventMouseMotion:
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			target_offset += event.relative * cursor_sensitivity
-			target_offset = target_offset.clamp(-Util.window_center, Util.window_center)
+	if active and event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		target_offset += event.relative * cursor_sensitivity
+		target_offset = target_offset.clamp(-window_center, window_center)
 
 func _process(delta):
-	var target_position = Util.window_center + target_offset
+	if not active: return
+	
+	var target_position = window_center + target_offset
 	
 	if player.held_item and player.held_item.modifiers[Item.ItemModifiers.SPOILED]:
 		flies.emitting = true
